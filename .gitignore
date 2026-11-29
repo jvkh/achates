@@ -1,0 +1,11 @@
+.env
+vault/
+database/
+__pycache__/
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+config/users.yml
+config/users.yml.bak
+config/users.yml.tmp

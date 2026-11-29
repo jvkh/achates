@@ -1,0 +1,36 @@
+services:
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+    image: achates-ui:local
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${ACHATES_PORT:-3000}:80"
+
+  api:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    image: achates-api:local
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      ACHATES_VAULT_DIR: /data/vault
+      ACHATES_INDEX_DB: /data/database/achates.sqlite3
+      ACHATES_USERS_FILE: /data/config/users.yml
+    expose:
+      - "8000"
+    volumes:
+      - ./vault:/data/vault
+      - ./database:/data/database
+      - ./config:/data/config:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/session')"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s

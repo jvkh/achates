@@ -1,0 +1,15 @@
+export default {
+  'Ohne Titel': 'Untitled',
+  'Gliederung': 'Outline',
+  'Zur Übersicht': 'Back to overview',
+  'Übersicht': 'Overview',
+  'Weiter zu': 'Continue to',
+  'Seite': 'page',
+  'Seiten': 'pages',
+  '{shown} von {total} {pages}': '{shown} of {total} {pages}',
+  '{total} {pages}': '{total} {pages}',
+  'Seiten suchen …': 'Search pages …',
+  'Seiten suchen': 'Search pages',
+  'Keine Treffer.': 'No matches.',
+  'Keine Seiten vorhanden.': 'No pages available.',
+} as Record<string, string>

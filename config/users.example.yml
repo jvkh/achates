@@ -1,0 +1,21 @@
+# Benutzerkonfiguration für achates. Kopiere diese Datei nach config/users.yml und trage die Zugänge ein.
+# Zugangsdaten erzeugt man mit: python3 create_secrets.py
+#
+# editor: Hauptuser. Dürfen bearbeiten und alle Archive lesen.
+# reader: Leser. Lesen nur die Archive, die ein Hauptuser in den Archiveinstellungen freigibt.
+#
+# Je Benutzer: salt (base64url), digest (PBKDF2-SHA256, base64url), totp (true/false),
+# totp_secret (Base32, nur bei totp: true).
+editor:
+  demo:
+    salt: replace_salt
+    digest: replace_pbkdf2_hash
+    totp: false
+    totp_secret: ""
+
+reader: {}
+#  anna:
+#    salt: replace_salt
+#    digest: replace_pbkdf2_hash
+#    totp: false
+#    totp_secret: ""
