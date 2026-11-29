@@ -26,7 +26,8 @@ Passwords are stored as PBKDF2-SHA256 hashes in `config/users.yml`, or in `ACHAT
 
 - A login lasts one hour of inactivity. Every response to a signed-in request renews the session for another hour.
 - Background polling does not renew the session. The reader polls `/api/note-version` every 3 seconds, and that request is exempt. Logging out also does not renew it.
-- When the session expires, the next request returns `401` and the login screen appears again.
+- When the session expires, the next request returns `401` and a login overlay appears above the open editor or reader. Unsaved changes stay in place; after signing in again they are saved.
+- Before the tab closes with unsaved changes, the browser asks for confirmation. Pending text is also sent when the page is left.
 - The cookie `achates_session` is `HttpOnly` and `SameSite=Strict`. It is also `Secure` when `ACHATES_COOKIE_SECURE` is `true`. The server defaults to `true`, but `.env.example` sets `false` for plain HTTP. Over plain HTTP with `true`, the browser drops the cookie and you cannot stay signed in.
 - Restarting the API container does not sign anyone out, as long as `ACHATES_SESSION_SECRET` in `.env` stays the same.
 - With TOTP enabled, a successful code also sets the signed cookie `achates_device` for `ACHATES_TRUSTED_DEVICE_DAYS` days (default `30`). On that browser, the password is still required, but the 2FA code is skipped. Set the value to `0` to always ask for the code. A manual logout removes this cookie too, so the next login asks for the code again. Closing the browser or a session timeout does not remove it; use a private window or clear cookies on shared computers.
