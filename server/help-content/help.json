@@ -1,0 +1,16 @@
+{
+  "title": "Anwendungshilfe",
+  "pages": [
+    { "file": "dateibaum.md", "title": "Dateibaum", "description": "Ordner, Notizen, Suche, Papierkorb, Verschieben" },
+    { "file": "archiv.md", "title": "Archive", "description": "Aufbau des Vaults und Archive verwalten" },
+    { "file": "grundfunktionen.md", "title": "Grundfunktionen", "description": "Speichern, Suche, Metadaten, Medien, Export" },
+    { "file": "symbolleiste.md", "title": "Symbolleiste und Menüs", "description": "Symbolleiste und Menü Weitere Funktionen" },
+    { "file": "tastenkuerzel.md", "title": "Tastenkürzel", "description": "Alle Tastenkürzel der Anwendung" },
+    { "file": "editor.md", "title": "Editor", "description": "Kontextmenü, Absatzmenü, Tabellen" },
+    { "file": "einstellungen.md", "title": "Einstellungen", "description": "Menüpunkte und Editor-Einstellungen" },
+    { "file": "vorlagen.md", "title": "Vorlagen mit Ersetzungen", "description": "Vorlagen, Platzhalter und Direktiven" },
+    { "file": "lesemodus.md", "title": "Lesemodus", "description": "Archive lesen, Startseite, Verlauf, Vollbild" },
+    { "file": "markdown.md", "title": "Markdown", "description": "Die unterstützte Syntax" },
+    { "file": "erweitertes-markdown.md", "title": "Erweitertes Markdown", "description": "Hinweisboxen, Spalten, Ausrichtung, Farben" }
+  ]
+}

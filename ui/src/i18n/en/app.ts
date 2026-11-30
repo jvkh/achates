@@ -365,8 +365,8 @@ export default {
   'Backlinks': 'Backlinks',
   'Gliederung': 'Outline',
   'Metadaten': 'Metadata',
-  'Markierungen ordnen': 'Tidy up markers',
-  'Ungültige Markierungen suchen': 'Find invalid markers',
+  'Textmarkierungen ordnen': 'Tidy up markers',
+  'Ungültige Textmarkierungen suchen': 'Find invalid markers',
   'Exportieren': 'Export',
   'Download': 'Download',
   'Download (vereinfacht)': 'Download (simplified)',
@@ -827,4 +827,6 @@ export default {
   'Zur Auswahl stehen nur Notizen mit dem Tag „info“.': 'Only notes with the tag „info“ can be selected.',
   'Leser mit Lesezugriff': 'Readers with read access',
   '„edit“ ist für den Bearbeitungsmodus reserviert.': '„edit“ is reserved for the editing mode.',
+  '„help“ ist für die Anwendungshilfe reserviert.': '„help“ is reserved for the application help.',
+  'Die Hilfe konnte nicht geladen werden.': 'The help could not be loaded.',
 } as Record<string, string>

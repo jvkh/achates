@@ -72,7 +72,7 @@ export default {
   'Leertaste': 'Space',
   'Entf': 'Del',
   'Buchstaben': 'Letters',
-  'Markierungen ordnen': 'Sort markers',
+  'Textmarkierungen ordnen': 'Sort markers',
   'Ergebnis der Umsortierung': 'Result of the reordering',
   'Gefunden': 'Found',
   'Gültig': 'Valid',

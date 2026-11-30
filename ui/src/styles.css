@@ -1285,6 +1285,8 @@ button,input,textarea{font-size:inherit}
 .tabbar{gap:5px;overflow:visible}
 .tabbar-fullscreen{flex:none;align-self:center;width:32px;height:32px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
 .tabbar-fullscreen:hover,.tabbar-fullscreen[aria-pressed="true"]{border-color:var(--line);background:var(--tool-hover);color:var(--accent)}
+.tabbar-help{flex:none;align-self:center;width:32px;height:32px;padding:0;display:grid;place-items:center;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);cursor:pointer}
+.tabbar-help:hover{border-color:var(--line);background:var(--tool-hover);color:var(--accent)}
 .history-controls{flex:none}
 .tabs-scroll-viewport{height:100%;min-width:0;display:flex;align-items:stretch;flex:1 1 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-inline:contain;scroll-behavior:smooth}
 .tabs-scroll-viewport::-webkit-scrollbar{display:none}
@@ -1433,7 +1435,7 @@ button,input,textarea{font-size:inherit}
 .reader-back-button svg,.reader-round-button svg{flex:none;color:var(--accent)}
 .reader-back-button:hover,.reader-back-button:focus-visible,.reader-round-button:hover,.reader-round-button:focus-visible{border-color:var(--accent);outline:none}
 /* Weiter-Knopf: spiegelt den Zurück-Knopf rechts neben dem Dokument, auf gleicher Höhe. */
-.reader-forward-stack{position:absolute;top:106px;left:min(calc(50% + var(--reader-canvas-half-width,36vw) + 44px),calc(100vw - 44px));z-index:6}
+.reader-forward-stack{position:absolute;top:66px;left:min(calc(50% + var(--reader-canvas-half-width,36vw) + 44px),calc(100vw - 44px));z-index:6}
 /* Auf Mobilgeräten blättert ein Wisch nach links/rechts; die Pfeile und Grenzmarken bleiben aus. Der Zurück-Knopf rückt dann an den Rand. */
 @media(max-width:560px){
  .reader-history-arrow,.reader-history-boundary,.reader-forward-stack{display:none}

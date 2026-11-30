@@ -67,6 +67,7 @@ export default {
   '„Nicht“ muss mit einem Suchbegriff über „und“ verbunden sein': '“Not” must be combined with a search term via “and”',
   '„Nicht“ muss mit „und“ verbunden sein': '“Not” must be combined with “and”',
   'Der Name „edit“ ist für den Bearbeitungsmodus reserviert': 'The name „edit“ is reserved for the editing mode',
+  'Der Name „help“ ist für die Anwendungshilfe reserviert': 'The name „help“ is reserved for the application help',
   'Ein Archiv mit diesem Namen gibt es bereits': 'An archive with this name already exists',
   '„Vorlagen“ ist für den Systemordner reserviert': '„Vorlagen“ is reserved for the system folder',
   'Ungültiger Archivname': 'Invalid archive name',

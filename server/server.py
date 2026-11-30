@@ -44,6 +44,8 @@ IMAGE_TYPES = {'.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.
 # Videos und Audios liegen im selben Ordner .images wie die Bilder (Multimedia-Archiv).
 MEDIA_TYPES = {'.mp4':'video/mp4', '.m4v':'video/mp4', '.webm':'video/webm', '.mov':'video/quicktime', '.mp3':'audio/mpeg', '.m4a':'audio/mp4', '.ogg':'audio/ogg', '.oga':'audio/ogg', '.wav':'audio/wav', '.flac':'audio/flac'}
 ASSET_TYPES = {**IMAGE_TYPES, **MEDIA_TYPES}
+# Anwendungshilfe: liegt bewusst nicht im öffentlich ausgelieferten UI-Build, sondern wird nur über /api/help* an angemeldete Nutzer geliefert.
+HELP_DIR = Path(__file__).resolve().parent / 'help-content'
 IMAGE_UPLOAD_LIMIT = 12 * 1024 * 1024
 MEDIA_UPLOAD_LIMIT = 200 * 1024 * 1024
 USER_REQUEST_LOCKS = {}
@@ -497,7 +499,7 @@ def safe_note_path(username, relative):
 # ---------- Archive über alle Hauptuser hinweg ----------
 # Jeder Hauptuser hat seinen Vault; Archive sind die Ordner auf oberster Ebene. Archivnamen sind über alle Vaults eindeutig,
 # dadurch gehört jeder Archivpfad eindeutig zu einem Besitzer. Leser greifen über die Freigaben (archiveReaders) zu.
-RESERVED_ARCHIVE_NAMES = ('edit',)  # Routen der Oberfläche: „/edit“ öffnet den Bearbeitungsmodus
+RESERVED_ARCHIVE_NAMES = ('edit', 'help')  # Routen der Oberfläche: „/edit“ öffnet den Bearbeitungsmodus, „/help“ die Anwendungshilfe (Name wird in check_archive_name geprüft)
 ARCHIVE_SETTING_KEYS = ('folderTitles', 'folderDescriptions', 'fileIconChoices', 'archiveImages', 'archiveDocuments', 'archiveCopyrights')  # Schlüssel: Archiv oder Pfad darin
 
 def archive_of(rel):
@@ -543,7 +545,8 @@ def check_archive_name(name, original=''):
     value = str(name).strip()
     if not value or '/' in value or '\\' in value or value.startswith('.'): raise ValueError('Ungültiger Archivname')
     lower = value.casefold()
-    if lower in RESERVED_ARCHIVE_NAMES: raise ValueError('Der Name „edit“ ist für den Bearbeitungsmodus reserviert')
+    if lower == 'edit': raise ValueError('Der Name „edit“ ist für den Bearbeitungsmodus reserviert')
+    if lower == 'help': raise ValueError('Der Name „help“ ist für die Anwendungshilfe reserviert')
     if lower == TEMPLATES_DIR.casefold(): raise ValueError('„Vorlagen“ ist für den Systemordner reserviert')
     for existing in archive_owners():
         if existing != original and existing.casefold() == lower:
@@ -2169,7 +2172,7 @@ def trash_item(user, rel, target, caller=UI_CALLER):
     EVENTS.emit_after('item.trash', payload)
 
 # Leser dürfen nur diese GET-Pfade aufrufen; alles andere ist dem Bearbeitungsmodus der Hauptuser vorbehalten.
-READER_GET_PATHS = {'/api/session', '/api/tree', '/api/reconcile', '/api/note', '/api/note-version', '/api/search', '/api/backlinks', '/api/image', '/api/settings'}
+READER_GET_PATHS = {'/api/session', '/api/tree', '/api/reconcile', '/api/note', '/api/note-version', '/api/search', '/api/backlinks', '/api/image', '/api/settings', '/api/help', '/api/help-image'}
 
 def upload_extension(media_type, name):
     """Dateiendung eines Uploads. Video und Audio richten sich nach dem Dateinamen, weil mehrere Endungen denselben Medientyp teilen (mp4 und m4a); Bilder nach dem Medientyp."""
@@ -2312,6 +2315,25 @@ class Handler(BaseHTTPRequestHandler):
                         break
                 if target is None:
                     return self.send_json(404, {'error':'Medien-Objekt nicht gefunden'})
+                self.send_asset(target)
+                return
+            if path == '/api/help':
+                # Alle Hilfeseiten in einer Antwort; ohne Anmeldung gibt es nichts (siehe oben: 401).
+                manifest = json.loads((HELP_DIR / 'help.json').read_text(encoding='utf-8'))
+                names = ['index.md'] + [page['file'] for page in manifest.get('pages', [])]
+                pages = {}
+                for name in dict.fromkeys(names):
+                    if Path(name).name != name or Path(name).suffix.lower() != '.md': raise ValueError('Ungültige Hilfeseite')
+                    if (HELP_DIR / name).is_file(): pages[name] = (HELP_DIR / name).read_text(encoding='utf-8')
+                return self.send_json(200, {'manifest':manifest,'pages':pages})
+            if path == '/api/help-image':
+                rel = query.get('path',[''])[0]
+                relative = Path(rel)
+                if not rel or relative.is_absolute() or len(relative.parts) != 1 or relative.suffix.lower() not in IMAGE_TYPES:
+                    raise ValueError('Ungültiger Hilfe-Bildpfad')
+                target = (HELP_DIR / relative.name).resolve()
+                if target.parent != HELP_DIR.resolve() or not target.is_file():
+                    return self.send_json(404, {'error':'Bild nicht gefunden'})
                 self.send_asset(target)
                 return
             if path == '/api/note':

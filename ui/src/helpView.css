@@ -1,0 +1,15 @@
+/* Anwendungshilfe (Route /help). Die Leseansicht selbst kommt aus styles.css (.reader-mode, .reader-header). */
+
+.help-symbol{width:22px;height:22px;object-fit:contain;display:block}
+
+.help-page-title{color:var(--muted, inherit);font-weight:400}
+
+/* Suchdialog der Hilfe: Rahmen, Kopf und Trefferliste kommen aus dem Dialog des Lesemodus (styles.css). */
+/* Feste Höhe, damit der Dialog beim Tippen nicht springt. Die Trefferliste scrollt innerhalb. */
+.help-search-dialog{width:min(560px,100%);height:min(80vh,640px);max-height:calc(100dvh - 24px);display:flex;flex-direction:column;overflow:hidden}
+.help-search-dialog .metadata-dialog-header{flex:none}
+.help-search-dialog .file-search-form{flex:none}
+.help-search-dialog .file-search-results{flex:1 1 auto;min-height:0;overflow:auto;margin-top:12px}
+.help-search-dialog .file-search-form input[type="search"]{width:100%;box-sizing:border-box;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit}
+
+.help-error{padding:24px 22px;color:var(--ink)}

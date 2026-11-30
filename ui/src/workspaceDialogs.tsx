@@ -373,7 +373,7 @@ export function TemplateBlocksDialog({onClose}:{onClose:()=>void}){
 export function PrefixReportDialog({report,onClose}:{report:PrefixReport;onClose:()=>void}){
   return <div className="options-modal-backdrop file-search-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose()}}>
     <section className="metadata-dialog" role="dialog" aria-modal="true" aria-labelledby="prefix-report-title">
-      <header className="metadata-dialog-header"><div><h2 id="prefix-report-title">{t('Markierungen ordnen')}</h2><p>{t('Ergebnis der Umsortierung')}</p></div><button className="icon-button" type="button" aria-label={t('Schließen')} onClick={onClose}><X size={17}/></button></header>
+      <header className="metadata-dialog-header"><div><h2 id="prefix-report-title">{t('Textmarkierungen ordnen')}</h2><p>{t('Ergebnis der Umsortierung')}</p></div><button className="icon-button" type="button" aria-label={t('Schließen')} onClick={onClose}><X size={17}/></button></header>
       <dl className="prefix-report">
         <div><dt>{t('Gefunden')}</dt><dd>{report.found}</dd></div>
         <div><dt>{t('Gültig')}</dt><dd>{report.valid}</dd></div>
@@ -392,6 +392,7 @@ export function archiveNameError(name:string,existing:string[],original=''):stri
   if(value.startsWith('.'))return t('Der Name darf nicht mit einem Punkt beginnen.')
   if(value.toLocaleLowerCase()===TEMPLATES_DIR.toLocaleLowerCase())return t('„Vorlagen“ ist für den Systemordner reserviert.')
   if(value.toLocaleLowerCase()==='edit')return t('„edit“ ist für den Bearbeitungsmodus reserviert.')
+  if(value.toLocaleLowerCase()==='help')return t('„help“ ist für die Anwendungshilfe reserviert.')
   const lower=value.toLocaleLowerCase()
   if(existing.some(item=>item!==original&&item.toLocaleLowerCase()===lower))return t('Ein Archiv mit diesem Namen gibt es bereits.')
   return ''
