@@ -215,3 +215,13 @@ const isColumnMarkName=(name:string)=>{const mark=columnMarkOf(`[!${name}]`);ret
 export function isKnownMarkName(name:string,flags:{alignment:boolean;textColors:boolean;columns:boolean}){
   return (flags.alignment&&/^a(?::(?:left|right|center|block)\+?)?$/i.test(name))||(flags.textColors&&/^C\+?(?::[^\]]*)?$/i.test(name))||/^index(?:\([^)\]]*\))?(?::[^\]]*)?$/i.test(name)||(flags.columns&&isColumnMarkName(name))
 }
+
+// Zeile ohne sichtbaren Inhalt außer Steuer- und Spaltenmarkierungen ("[!col]", "[!C+:…] [!colbreak]", "[!colend]"): sie zählt wie eine Leerzeile. Leere Zeilen selbst gelten hier nicht.
+export function isMarkerOnlyLine(line:string,flags:{alignment:boolean;textColors:boolean;columns:boolean}):boolean{
+  const column=columnMarkInLine(line,flags.columns)
+  if(column)return column.rest===''
+  const body=line.trim()
+  if(!body)return false
+  const controls=readLeadingMarks(body,{alignment:flags.alignment,textColors:flags.textColors},()=>true).length
+  return controls>0&&body.slice(controls).trim()===''
+}

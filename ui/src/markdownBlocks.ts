@@ -9,7 +9,6 @@ export type ColorSpec={foreground:string;background:string;invalid:boolean;persi
 type ParseOptions={
   extended:ExtendedMarkdownOptions
   ruleStyles:{equals:RuleStyle;hyphens:RuleStyle;asterisks:RuleStyle}
-  preserveBlankLines:boolean
   isCssColor:(value:string)=>boolean
 }
 // Eine Zeile bzw. ein Textstück mit der Position seines ersten Zeichens in der Notiz.
@@ -271,7 +270,7 @@ function parseBlocks(input:Piece[],st:State):Block[]{
     if(!lines[i].text.trim()){
       // Leerzeilen tragen nur die Dauerfarbe; eine Einzelfarbe endet mit ihrem Absatz.
       st.active=null
-      if(st.opt.preserveBlankLines||st.persistent)out.push({kind:'blank',span:{start:lines[i].start,end:lines[i].start+lines[i].text.length},colored:st.persistent})
+      out.push({kind:'blank',span:{start:lines[i].start,end:lines[i].start+lines[i].text.length},colored:st.persistent})
       i++
       continue
     }
@@ -318,8 +317,8 @@ function parseBlocks(input:Piece[],st:State):Block[]{
     if(column?.kind==='start'){const {node,next}=parseColumns(lines,i,column.rule,st,column.width,column.forced);out.push(node);i=next;continue}
     if(!rest.trim()){
       // Zeile nur mit Farbe: sie wird selbst gefärbt und die Einzelfarbe gilt für den folgenden Absatz.
-      // Eine Zeile nur mit Markierungen ist leer: wie eine echte Leerzeile gerendert, sofern Leerzeilen erhalten werden oder eine Dauerfarbe gilt.
-      if(blockColor||st.opt.preserveBlankLines||st.persistent)out.push({kind:'blank',span:{start:lines[i].start,end:lines[i].start+lines[i].text.length},colored:blockColor??st.persistent})
+      // Eine Zeile nur mit Markierungen ist leer: wie eine Leerzeile gerendert.
+      out.push({kind:'blank',span:{start:lines[i].start,end:lines[i].start+lines[i].text.length},colored:blockColor??st.persistent})
       // Die Einzelfarbe gilt nur für diese Zeile und darf nicht in den nächsten Absatz übergehen.
       st.active=null
       // Eine Ausrichtung ohne "+" gilt nur für diese Zeile, nicht für die folgenden Zeilen oder Absätze.

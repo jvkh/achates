@@ -96,7 +96,7 @@ function annotateSourceUncached(source:string,opt:{extended:import('./MarkdownCa
     while(low<high){const mid=(low+high+1)>>1;if(offsets[mid]<=offset)low=mid;else high=mid-1}
     return low
   }
-  const blocks=parseNote(source,{extended:opt.extended,ruleStyles:opt.ruleStyles,preserveBlankLines:true,isCssColor:validCssColor})
+  const blocks=parseNote(source,{extended:opt.extended,ruleStyles:opt.ruleStyles,isCssColor:validCssColor})
 
   // Codeblöcke (geschlossen oder bis zum Dokumentende offen); ein einzelner offener Fence zählt nicht.
   const codeBlocks:CodeBlockInfo[]=[]

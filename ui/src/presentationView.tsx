@@ -6,7 +6,7 @@ type ViewerProps = ComponentProps<typeof MarkdownCanvasViewer>
 
 // Stand der Datei, den der Editor an das Präsentationsfenster schickt. Enthält alles, was die Darstellung braucht,
 // damit das Fenster keine eigenen Anfragen an den Server stellt. Fold-Zustand und Scrollposition kommen aus dem Editor.
-export type PresentationUpdate = Pick<ViewerProps, 'path' | 'content' | 'ruleStyles' | 'preserveBlankLines' | 'ligaturesEnabled' | 'italicMutedEnabled' | 'codeHighlightingEnabled' | 'codeFoldingEnabled' | 'extendedMarkdown' | 'themeKey'> & EditorViewState & {
+export type PresentationUpdate = Pick<ViewerProps, 'path' | 'content' | 'ruleStyles' | 'ligaturesEnabled' | 'italicMutedEnabled' | 'codeHighlightingEnabled' | 'codeFoldingEnabled' | 'extendedMarkdown' | 'themeKey'> & EditorViewState & {
   type: 'achates-present-update'
   language: Language
   readerCanvasWidth: number
@@ -48,7 +48,6 @@ export function PresentationView() {
         onChange={noop}
         onOpenNote={noop}
         ruleStyles={update.ruleStyles}
-        preserveBlankLines={update.preserveBlankLines}
         ligaturesEnabled={update.ligaturesEnabled}
         italicMutedEnabled={update.italicMutedEnabled}
         codeHighlightingEnabled={update.codeHighlightingEnabled}

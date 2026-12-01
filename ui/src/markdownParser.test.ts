@@ -5,7 +5,7 @@ import {tileInkOf} from './markdownAnnotations'
 
 // Alle Erweiterungen an, damit jede Syntax-Regel geprüft wird.
 const extended:ExtendedMarkdownOptions={indentation:true,headingTabs:true,callouts:true,columns:true,imageExtras:true,alignment:true,superSub:true,ownLineReturn:false,textColors:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true}
-const opt={extended,ruleStyles:{equals:'double' as const,hyphens:'single' as const,asterisks:'dotted' as const},preserveBlankLines:false,isCssColor:(v:string)=>/^(#[0-9a-f]{3,6}|[a-z]+|rgb\([\d, ]+\))$/i.test(v)}
+const opt={extended,ruleStyles:{equals:'double' as const,hyphens:'single' as const,asterisks:'dotted' as const},isCssColor:(v:string)=>/^(#[0-9a-f]{3,6}|[a-z]+|rgb\([\d, ]+\))$/i.test(v)}
 
 const parse=(md:string)=>parseNote(md,opt)
 
@@ -149,9 +149,8 @@ describe('Blöcke',()=>{
 })
 
 describe('Zeile nur mit Ausrichtungsmarke ist eine Leerzeile',()=>{
-  const withBlank={...opt,preserveBlankLines:true}
-  it('wird mit erhaltenen Leerzeilen als blank-Block gerendert',()=>{
-    const blocks=parseNote('Eins\n\n[!a]\n\nZwei',withBlank)
+  it('wird als blank-Block gerendert',()=>{
+    const blocks=parseNote('Eins\n\n[!a]\n\nZwei',opt)
     expect(blocks.filter(b=>b.kind==='blank')).toHaveLength(3)
   })
 })

@@ -18,7 +18,7 @@ import {indexExportMarkdown, type ReaderTreeItem} from './readerIndex'
 const CALLOUT_STYLES:Record<string,{accent:string;icon:string}>={tile:{accent:'#718096',icon:''},note:{accent:'#718096',icon:'✎'},abstract:{accent:'#35a4d6',icon:'▤'},summary:{accent:'#35a4d6',icon:'▤'},tldr:{accent:'#35a4d6',icon:'▤'},info:{accent:'#35a4d6',icon:'ⓘ'},todo:{accent:'#35a4d6',icon:'☐'},tip:{accent:'#39a86b',icon:'✦'},hint:{accent:'#39a86b',icon:'✦'},important:{accent:'#39a86b',icon:'✦'},success:{accent:'#39a86b',icon:'✓'},check:{accent:'#39a86b',icon:'✓'},done:{accent:'#39a86b',icon:'✓'},question:{accent:'#d8a72e',icon:'?'},help:{accent:'#d8a72e',icon:'?'},faq:{accent:'#d8a72e',icon:'?'},warning:{accent:'#e28b2f',icon:'⚠'},caution:{accent:'#e28b2f',icon:'⚠'},attention:{accent:'#e28b2f',icon:'⚠'},failure:{accent:'#d94b54',icon:'×'},fail:{accent:'#d94b54',icon:'×'},missing:{accent:'#d94b54',icon:'×'},danger:{accent:'#d94b54',icon:'⚠'},error:{accent:'#d94b54',icon:'⚠'},bug:{accent:'#d94b54',icon:'⚑'},example:{accent:'#9b6dd1',icon:'❖'},quote:{accent:'#718096',icon:'❞'},cite:{accent:'#718096',icon:'❞'}}
 
 // Schalter aus den Einstellungen, die die Ansicht beeinflussen.
-export type ExportView={ligatures:boolean;italicMuted:boolean;codeHighlighting:boolean;codeFolding:boolean;preserveBlankLines:boolean}
+export type ExportView={ligatures:boolean;italicMuted:boolean;codeHighlighting:boolean;codeFolding:boolean}
 // Innerhalb einer Fußnote gilt nur deren eigene Farbe; "box" = Inhalt erbt keine Dauerfarbe.
 type PaintMode='box'|null
 type OutlineEntry={level:number;text:string;id:string}
@@ -396,7 +396,6 @@ function renderNoteBody(note:{notePath:string;markdown:string;extended:ExtendedM
   const blocks=parseNote(source,{
     extended:note.extended,
     ruleStyles:note.ruleStyles,
-    preserveBlankLines:note.view.preserveBlankLines,
     isCssColor:isCssColorValue,
   })
   const ctx:Ctx={notePath:note.notePath,view:note.view,images:new Set<string>(),math:false,mermaid:false,paint:null,headings:[],slugs:new Map<string,number>(),links,preview}

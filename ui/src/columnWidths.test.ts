@@ -77,7 +77,7 @@ beforeAll(async()=>{
   notePreviewHtml=(await import('./htmlExport')).notePreviewHtml
 })
 
-const options={extended:{} as never,ruleStyles:{equals:'line',hyphens:'line',asterisks:'line'} as never,view:{ligatures:false,italicMuted:false,codeHighlighting:false,codeFolding:false,preserveBlankLines:false}}
+const options={extended:{} as never,ruleStyles:{equals:'line',hyphens:'line',asterisks:'line'} as never,view:{ligatures:false,italicMuted:false,codeHighlighting:false,codeFolding:false}}
 
 describe('Breiten im HTML-Export',()=>{
   it('markiert erzwungene Breiten im Export',()=>{
@@ -167,7 +167,8 @@ describe('Spaltenregeln für Callout-Beginn und [!colend]',()=>{
     const html=notePreviewHtml({notePath:'c.md',markdown:'[!col] >[!example]+ Example\n> sdfg\n> dsfgg\n> \n[!colbreak]\n\nsdfg [!colend]',...o})
     expect(html).toMatch(/<div class="md-column"><div class="callout"[^]*Example[^]*<p>sdfg<br>dsfgg<\/p>/)
     // "[!colbreak]" steht allein in seiner Zeile: die neue Spalte beginnt eine Zeile tiefer.
-    expect(html).toMatch(/<div class="md-column"><div class="blank-line"><\/div><p>sdfg<\/p><\/div><\/div>$/)
+    // Die echte Leerzeile nach dem Umbruch ist eine eigene Leerzeile, zusätzlich zur Markierungszeile.
+    expect(html).toMatch(/<div class="md-column"><div class="blank-line"><\/div><div class="blank-line"><\/div><p>sdfg<\/p><\/div><\/div>$/)
   })
   it('Text nach [!colend] in derselben Zeile liegt außerhalb der Spalten',()=>{
     const html=notePreviewHtml({notePath:'c.md',markdown:'[!col]\na\n[!colbreak]\nb [!colend] danach',...o})

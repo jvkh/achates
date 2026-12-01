@@ -10,7 +10,7 @@ beforeAll(async()=>{
   notePreviewHtml=(await import('./htmlExport')).notePreviewHtml
 })
 
-const options={extended:{} as never,ruleStyles:{equals:'line',hyphens:'line',asterisks:'line'} as never,view:{ligatures:false,italicMuted:false,codeHighlighting:false,codeFolding:false,preserveBlankLines:false}}
+const options={extended:{} as never,ruleStyles:{equals:'line',hyphens:'line',asterisks:'line'} as never,view:{ligatures:false,italicMuted:false,codeHighlighting:false,codeFolding:false}}
 // Wie in der App: Spalten und Callouts sind eingeschaltet. Mit leeren Optionen wird Text hinter einer Markierung verschluckt.
 const columnOptions={...options,extended:{indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never}
 
@@ -64,7 +64,8 @@ describe('notePreviewHtml', () => {
     const ownRule=notePreviewHtml({notePath:'c.md',markdown:'[!col]\nLinks\n[!colbreak|]\nRechts\n[!colend]',...options})
     expect(plain).toContain('<div class="md-columns" style="--md-cols:2"><div class="md-column">')
     expect(ruled).toContain('<div class="md-columns" style="--md-cols:2"><div class="md-column md-column-rule">')
-    expect(ownRule).toMatch(/<div class="md-column"><p>Links<\/p><\/div><div class="md-column md-column-rule">/)
+    // Jede Markierungszeile allein ist eine Leerzeile in ihrer Spalte.
+    expect(ownRule).toMatch(/<div class="md-column"><div class="blank-line"><\/div><p>Links<\/p><\/div><div class="md-column md-column-rule"><div class="blank-line"><\/div><p>Rechts/)
   })
 
   it('rendert Überschrift, Auszeichnung und Liste als HTML', () => {

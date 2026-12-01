@@ -17,7 +17,6 @@ Das Menü **Einstellungen** öffnet der Zahnradknopf in der Seitenleiste. Seine 
 **Text**
 
 - Kursivschrift farblich hervorheben.
-- Leerzeilen beibehalten.
 - Ausrichtung mit „[!a]“-Marken.
 - Text- und Absatzfarben.
 - Hoch- und Tiefstellung.
