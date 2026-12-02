@@ -39,13 +39,13 @@ Passwords are stored as PBKDF2-SHA256 hashes in `config/users.yml`, or in `ACHAT
 - `/edit` opens the editing mode. Only `editor` users can use it; `reader` users are sent to `/`.
 - `/` opens the reading mode with a tile dialog that lists the archives the user may read.
 - `/<archive>` opens the reading mode for that archive directly. Archive names are unique across all vaults and cannot be `edit` or `help`.
-- `/help` opens the application help in its own browser page, in reading mode. It is not an archive, is not listed anywhere in the interface, and needs no sign-in. The help button left of the fullscreen button in the reading-mode title bar opens it. Its pages live in `ui/public/help/`; `help.json` sets the title and the page list.
+- `/help` opens the application help in its own browser page, in reading mode. It is not an archive and is not listed anywhere in the interface. The page opens without sign-in, but its content is served only to signed-in users by `/api/help` and `/api/help-image`; anonymous requests get `401`. The help button left of the fullscreen button in the reading-mode title bar opens it. The pages live in `server/help-content/` (German Markdown plus `achates.png`); `help.json` sets the title and the page list, and `index.md` is the start page.
 - The login has a single button. The route decides the mode.
 
 ## Users and roles
 
 - `editor` users (main users) edit their own vault and read every archive.
-- `reader` users read only the archives that an editor shares with them under **Settings → Manage archives → Edit → Readers**. Readers cannot edit, use the AI, or open trash, images, or backups.
+- `reader` users read only the archives that an editor shares with them. In **Manage archives** (Settings menu) → **Edit**, the **Readers with read access** button opens a checkbox list of readers; **Done** closes it, and **Save** in the archive settings stores the choice. The button is hidden when creating a new archive. Readers cannot edit, use the AI, or open trash, images, or backups.
 - Users are listed by group in `config/users.yml` with `salt`, `digest`, `totp`, `totp_secret`, and optionally `active` (default `true`). `create_secrets.py` prints a matching entry.
 - `python3 manage_users.py` manages the users interactively: add, edit (password, group, 2FA), deactivate/reactivate, and delete. It needs only the Python standard library, keeps a copy as `config/users.yml.bak`, and refuses to remove or demote the last active `editor`. Changes take effect after `docker compose restart api`. Deleting a user does not delete `vault/<username>/` or the database rows.
 - A deactivated user (`active: false`) cannot sign in, and existing sessions are rejected. Their data stays in place.

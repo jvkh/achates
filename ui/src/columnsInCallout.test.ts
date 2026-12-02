@@ -89,3 +89,17 @@ describe('Steuercodes vor [!col]',()=>{
     expect(columnMarkInLine('[!C:red] Text')).toBeNull()
   })
 })
+
+describe('"> >[!colend]" in einer Spalte eines Callouts',()=>{
+  it('die Endmarkierung hinter dem Zitat-">" schließt den Abschnitt (Spalte 2 endet vor der Markierungszeile)',()=>{
+    const m=model('> [!info]+ Bug\n> [!col:!60] ![g](a.png) \n> [!colbreak|] Spalte 2\n> >[!colend]\n\nDanach')
+    const region=m.columnRegions.find(Boolean)!
+    expect(region.last).toBe(3)
+    expect(region.segments[1]).toEqual({first:2,last:2})
+  })
+  it('gleiches Ergebnis wie mit einfachem ">" vor [!colend]',()=>{
+    const nested=model('> [!info]+ Bug\n> [!col:!60] ![g](a.png) \n> [!colbreak|] Spalte 2\n> >[!colend]\n\nDanach')
+    const single=model('> [!info]+ Bug\n> [!col:!60] ![g](a.png) \n> [!colbreak|] Spalte 2\n> [!colend]\n\nDanach')
+    expect(nested.columnRegions.find(Boolean)!.segments).toEqual(single.columnRegions.find(Boolean)!.segments)
+  })
+})

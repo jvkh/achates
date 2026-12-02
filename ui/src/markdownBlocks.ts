@@ -2,7 +2,7 @@
 // Jeder Knoten kennt seine Position im Quelltext (span), damit Export und Editor aus demselben Baum arbeiten können.
 import type {ExtendedMarkdownOptions, RuleStyle} from './MarkdownCanvasEditor'
 import {FOOTNOTE_DEFINITION_LINE,FOOTNOTE_REFERENCE,footnoteLabelText} from './footnoteTokens'
-import {ALIGN_LEAD,CALLOUT_HEAD_SOURCE,HEADING_SEP_SOURCE,HEADING_TAB_SEP_SOURCE,MARK_RUN_SOURCE,TASK_BOX_SOURCE,TaskState,colorSpec,columnEndAtLineTail,columnMarkOf,type ColumnWidth,keepColorFrom,normalizeTaskState,quoteLeadOf,readColorMark,readColorReset,readLeadingMarks} from './markdownMarkers'
+import {ALIGN_LEAD,CALLOUT_HEAD_SOURCE,HEADING_SEP_SOURCE,HEADING_TAB_SEP_SOURCE,MARK_RUN_SOURCE,TASK_BOX_SOURCE,TaskState,colorSpec,columnEndAfterQuoteAt,columnEndAtLineTail,columnMarkOf,type ColumnWidth,keepColorFrom,normalizeTaskState,quoteLeadOf,readColorMark,readColorReset,readLeadingMarks} from './markdownMarkers'
 
 type Span={start:number;end:number}
 export type ColorSpec={foreground:string;background:string;invalid:boolean;persistent:boolean}
@@ -497,6 +497,9 @@ function parseColumns(lines:Piece[],start:number,rule:boolean,st:State,startWidt
     const text=lines[j].text
     if(!fence&&!math){
       const mark=columnMarkOf(text,st.ext.columns)
+      // "> [!colend]" in einer verschachtelten Zitatzeile: das ">" bleibt als leere Zeile im Abschnitt, die Markierung schließt ihn.
+      const quoteAt=depth===0?columnEndAfterQuoteAt(text,st.ext.columns):-1
+      if(quoteAt>=0){segments[segments.length-1].push({...lines[j],text:text.slice(0,quoteAt).trimEnd()});marks.push({start:lines[j].start,kind:'end',text:false});closed=true;break}
       if(mark?.kind==='end'&&depth===0){marks.push({start:lines[j].start,kind:'end',text:markLineHasText(lines[j],lines[j+1])});closed=true;break}
       if(mark?.kind==='break'&&depth===0){marks.push({start:lines[j].start,kind:'break',text:markLineHasText(lines[j],lines[j+1])});segments.push([]);widths.push(mark.width??null);rules.push(mark.rule);continue}
       if(mark?.kind==='start')depth++

@@ -41,8 +41,8 @@ LOGIN_FAILURES = {}
 LOGIN_FAILURES_GUARD = threading.Lock()
 IDLE_EXEMPT_PATHS = {'/api/note-version', '/api/logout', '/api/session', '/api/login'}  # Hintergrund-Polling, Sitzungsprüfung bzw. Abmeldung verlängern die Sitzung nicht; Login setzt das Cookie selbst
 IMAGE_TYPES = {'.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.gif':'image/gif', '.webp':'image/webp'}
-# Videos und Audios liegen im selben Ordner .images wie die Bilder (Multimedia-Archiv).
-MEDIA_TYPES = {'.mp4':'video/mp4', '.m4v':'video/mp4', '.webm':'video/webm', '.mov':'video/quicktime', '.mp3':'audio/mpeg', '.m4a':'audio/mp4', '.ogg':'audio/ogg', '.oga':'audio/ogg', '.wav':'audio/wav', '.flac':'audio/flac'}
+# Videos, Audios und PDFs liegen im selben Ordner .images wie die Bilder (Multimedia-Archiv).
+MEDIA_TYPES = {'.mp4':'video/mp4', '.m4v':'video/mp4', '.webm':'video/webm', '.mov':'video/quicktime', '.mp3':'audio/mpeg', '.m4a':'audio/mp4', '.ogg':'audio/ogg', '.oga':'audio/ogg', '.wav':'audio/wav', '.flac':'audio/flac', '.pdf':'application/pdf'}
 ASSET_TYPES = {**IMAGE_TYPES, **MEDIA_TYPES}
 # Anwendungshilfe: liegt bewusst nicht im öffentlich ausgelieferten UI-Build, sondern wird nur über /api/help* an angemeldete Nutzer geliefert.
 HELP_DIR = Path(__file__).resolve().parent / 'help-content'
@@ -2192,6 +2192,7 @@ def has_valid_signature(extension, raw):
     if extension in ('.ogg', '.oga'): return raw.startswith(b'OggS')
     if extension == '.wav': return len(raw) >= 12 and raw[:4] == b'RIFF' and raw[8:12] == b'WAVE'
     if extension == '.flac': return raw.startswith(b'fLaC')
+    if extension == '.pdf': return raw.startswith(b'%PDF-')
     return False
 
 class Handler(BaseHTTPRequestHandler):
@@ -2296,8 +2297,16 @@ class Handler(BaseHTTPRequestHandler):
                     (SELECT COUNT(*) FROM image_assets d WHERE d.username=a.username AND d.duplicate_of=a.path) AS duplicates,
                     (SELECT COUNT(*) FROM image_sources s WHERE s.username=a.username AND s.asset_path=a.path) AS sources
                     FROM image_assets a WHERE a.username=? AND a.duplicate_of IS NULL ORDER BY a.created DESC,a.original_name COLLATE NOCASE''', (user,)).fetchall()
+                # Archive, in denen ein Medium verwendet wird (Duplikate zählen mit): der Archivfilter des Dialogs.
+                usage = conn.execute('''SELECT p.path AS asset, u.note_path AS note FROM image_uses u
+                    JOIN image_assets s ON s.username=u.username AND s.path=u.image_path
+                    JOIN image_assets p ON p.username=u.username AND p.sha256=s.sha256
+                    WHERE u.username=?''', (user,)).fetchall()
                 conn.close()
-                return self.send_json(200, {'images':[dict(row) for row in rows]})
+                archives_by_asset = {}
+                for row in usage:
+                    archives_by_asset.setdefault(row['asset'], set()).add(archive_of(row['note']))
+                return self.send_json(200, {'images':[{**dict(row), 'archives': sorted(archives_by_asset.get(row['path'], ()), key=str.casefold)} for row in rows]})
             if path == '/api/image':
                 rel = parse_qs(urlparse(self.path).query).get('path',[''])[0]
                 relative = Path(rel)
@@ -2517,7 +2526,7 @@ class Handler(BaseHTTPRequestHandler):
                 media_type = self.headers.get('Content-Type','').split(';',1)[0].strip().lower()
                 extension = upload_extension(media_type, requested_name)
                 if not extension:
-                    return self.send_json(415, {'error':'Unterstützt werden PNG, JPEG, GIF und WebP sowie MP4, WebM, MOV, MP3, M4A, OGG, WAV und FLAC'})
+                    return self.send_json(415, {'error':'Unterstützt werden PNG, JPEG, GIF und WebP sowie MP4, WebM, MOV, MP3, M4A, OGG, WAV, FLAC und PDF'})
                 is_media = extension in MEDIA_TYPES
                 limit = MEDIA_UPLOAD_LIMIT if is_media else IMAGE_UPLOAD_LIMIT
                 length = int(self.headers.get('Content-Length','0'))

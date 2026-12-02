@@ -1,7 +1,7 @@
 export default {
   'Datei muss kleiner als 200 MB sein': 'File must be smaller than 200 MB',
   'Die Datei ist kein gültiges Medium des angegebenen Formats': 'The file is not a valid media file in the specified format',
-  'Unterstützt werden PNG, JPEG, GIF und WebP sowie MP4, WebM, MOV, MP3, M4A, OGG, WAV und FLAC': 'Supported formats are PNG, JPEG, GIF and WebP, as well as MP4, WebM, MOV, MP3, M4A, OGG, WAV and FLAC',
+  'Unterstützt werden PNG, JPEG, GIF und WebP sowie MP4, WebM, MOV, MP3, M4A, OGG, WAV, FLAC und PDF': 'Supported formats are PNG, JPEG, GIF and WebP, as well as MP4, WebM, MOV, MP3, M4A, OGG, WAV, FLAC and PDF',
   '2FA-Code ungültig': '2FA code is invalid',
   'Am Ziel existiert bereits ein Eintrag mit diesem Namen': 'An entry with this name already exists at the target',
   'Am ursprünglichen Ort gibt es bereits einen Eintrag mit diesem Namen': 'An entry with this name already exists at the original location',

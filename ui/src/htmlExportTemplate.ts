@@ -99,6 +99,10 @@ img{display:block;max-width:100%;height:auto;margin:0;border-radius:4px}
 img.img-left{margin-left:0;margin-right:auto}
 img.img-center{margin-left:auto;margin-right:auto}
 img.img-right{margin-left:auto;margin-right:0}
+iframe.export-document{display:block;border:0;border-radius:6px;background:#525659}
+iframe.export-document.img-left{margin-left:0;margin-right:auto}
+iframe.export-document.img-center{margin-left:auto;margin-right:auto}
+iframe.export-document.img-right{margin-left:auto;margin-right:0}
 .missing-image{color:#c85757;font-style:italic}
 blockquote{margin:0;padding-left:12px;border-left:3px solid #c9cfdc;color:#4a5366}
 hr.rule{flex:1;border:0;margin:0;border-top:1px solid var(--ink)}

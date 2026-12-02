@@ -1,7 +1,7 @@
 // Vereinfachter Download: entfernt die Auszeichnungen, die nur Achates darstellt, und lässt den übrigen Text unverändert.
 // Codeblöcke, Display-Formeln, Code-Spans und Inline-Formeln bleiben vollständig erhalten.
 
-import {IMAGE_ALT_SOURCE,MARK_RUN_SOURCE,columnEndAtLineTail,columnMarkOf} from './markdownMarkers'
+import {IMAGE_ALT_SOURCE,MARK_RUN_SOURCE,columnEndAfterQuoteAt,columnEndAtLineTail,columnMarkOf} from './markdownMarkers'
 
 // Dezimal-Spalte "--," in der Trennzeile wird zu rechtsbündig "--:".
 const DELIMITER_ROW=/^[ \t|:\-,]+$/
@@ -99,7 +99,7 @@ export function simplifyMarkdown(source:string){
     if(/^\s*={3,}\s*$/.test(line))return ''
     // Spaltenmarkierungen "[!col]", "[!colbreak]", "[!colend]" sind nur Achates-Darstellung; der Text bleibt erhalten (auch der Text nach "[!colend] ").
     // "[!colend]" am Zeilenende nach Text: nur die Markierung fällt weg.
-    const tail=columnEndAtLineTail(line)
+    const tail=Math.max(columnEndAtLineTail(line),columnEndAfterQuoteAt(line))
     if(tail>=0)return simplifyLine(line.slice(0,tail).trimEnd())
     const columnMark=columnMarkOf(line)
     if(columnMark)return columnMark.rest?simplifyLine(columnMark.rest):''

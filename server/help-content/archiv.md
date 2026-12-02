@@ -24,7 +24,7 @@ Der Dialog **Archiv-Einstellungen** hat diese Felder:
 - **Copyright-Zeile im Lesemodus**: eine Zeile, die im Lesemodus unter dem Archiv steht.
 - **Medien-Objekt für die Titelzeile im Lesemodus**: ein Bild für die Titelzeile. Mit **Entfernen** wird es wieder gelöscht.
 - **Info-Datei im Lesemodus**: Eine Notiz mit dem Tag „info“. Ein Klick auf das Archivsymbol im Lesemodus öffnet sie in einem Dialog. Der Dialog kann auch eine neue Infodatei anlegen.
-- **Leser mit Lesezugriff**: Hier wählt man aus den vorhandenen Lesern, wer dieses Archiv im Lesemodus sehen darf. Leser sehen nur die Archive, die man ihnen freigibt. Das Feld erscheint nur, wenn Leser angelegt sind.
+- **Leser mit Lesezugriff**: Der Knopf öffnet eine Liste aller Leser mit Kontrollkästchen. Wer angehakt ist, darf dieses Archiv im Lesemodus sehen. Leser sehen nur die Archive, die man ihnen freigibt. Unter dem Knopf stehen die gewählten Namen oder der Hinweis „Keine Leser ausgewählt“. Mit **Fertig** schließt man die Liste; die Auswahl wird erst mit **Speichern** im Dialog Archiv-Einstellungen übernommen. Der Knopf erscheint nur bei bestehenden Archiven, nicht beim Anlegen. Sind keine Leser angelegt, zeigt die Liste „Keine Leser vorhanden.“.
 
 ## Regeln für Namen
 

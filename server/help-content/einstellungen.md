@@ -7,7 +7,7 @@ Das Menü **Einstellungen** öffnet der Zahnradknopf in der Seitenleiste. Seine 
 - **Aussehen und Verhalten**: Farbschema, Schriftgröße, Infozeilen, Sprache, Bedienung.
 - **KI-Einstellung**: Schlüssel und Modelle der KI-Assistenten.
 - **Archive verwalten**: siehe [Archive](archiv.md).
-- **Multimedia-Archiv verwalten**: alle Bilder, Videos und Audios des Vaults (siehe [Grundfunktionen](grundfunktionen.md)).
+- **Medien verwalten**: alle Bilder, Videos und Audios des Vaults (siehe [Grundfunktionen](grundfunktionen.md)).
 - **Tastenkürzel**: alle Kürzel, auch über Strg+K.
 - **Vorlagenbausteine**: Übersicht der Platzhalter für [Vorlagen](vorlagen.md).
 - **Abmelden**: steht im Benutzerbereich der Seitenleiste.

@@ -365,6 +365,8 @@ function imageHtml(node:Extract<Inline,{kind:'image'}>,ctx:Ctx,align=node.align)
     const kind=mediaKindOf(resolved)
     if(kind==='video')return `<video data-vault-src="${escapeHtml(resolved)}" controls preload="metadata" playsinline aria-label="${escapeHtml(node.alt)}"${extra}></video>`
     if(kind==='audio')return `<audio data-vault-src="${escapeHtml(resolved)}" controls preload="metadata" aria-label="${escapeHtml(node.alt)}"${extra}></audio>`
+    // PDF: eingebetteter Browser-Viewer. Ohne eigene Größe füllt er die Breite und ist etwa so hoch wie eine A4-Seite.
+    if(kind==='document')return `<iframe data-vault-src="${escapeHtml(resolved)}" title="${escapeHtml(node.alt||resolved)}" class="export-document${align?` img-${align}`:''}" style="width:${node.width?`${node.width}px`:'100%'};height:${node.height?`${node.height}px`:'min(80vh,720px)'}"></iframe>`
     return `<img data-vault-src="${escapeHtml(resolved)}" alt="${escapeHtml(node.alt)}"${extra}>`
   }
   if(/^https?:/i.test(node.target))return `<img src="${escapeHtml(node.target)}" alt="${escapeHtml(node.alt)}"${extra}>`

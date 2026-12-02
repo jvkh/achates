@@ -46,7 +46,7 @@ Gelöschte Notizen und Ordner landen im Papierkorb. Ihn öffnet man im Menü des
 
 ## Multimedia-Archiv
 
-Im Menü **Einstellungen** öffnet **Multimedia-Archiv verwalten** die Bilder, Videos und Audios des Vaults. Dort kann man:
+Im Menü **Einstellungen** öffnet **Medien verwalten** die Bilder, Videos und Audios des Vaults. Die Liste ist in Seiten unterteilt; unter der Liste lässt sich blättern und die Anzahl pro Seite wählen. Dort kann man:
 
 - **Dateien hinzufügen**,
 - nach Namen filtern und nach Art anzeigen (alle Dateien, Medien-Objekte, Videos, Audios oder nur ungenutzte),

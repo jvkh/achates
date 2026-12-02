@@ -3,6 +3,7 @@
 Ausführen aus server/: python -m unittest test_media
 """
 import http.client
+import json
 import os
 import sys
 import tempfile
@@ -83,6 +84,22 @@ class MediaUploadTest(unittest.TestCase):
         status, headers, _ = self.request('GET', f'/api/image?path={quote(path)}')
         self.assertEqual(headers['Content-Type'], 'audio/mp4')
 
+    def test_pdf_is_stored_as_document_and_served_inline_safe(self):
+        # PDFs liegen wie Medien im Archiv; der Browser-Viewer braucht den Typ application/pdf.
+        import json
+        status, _, body = self.upload('Handbuch.pdf', 'application/pdf', b'%PDF-1.4\n' + b'0' * 200 + b'\n%%EOF\n')
+        self.assertEqual(status, 201)
+        path = json.loads(body)['path']
+        self.assertTrue(path.startswith('.images/Handbuch-') and path.endswith('.pdf'), path)
+        status, headers, _ = self.request('GET', f'/api/image?path={quote(path)}')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['Content-Type'], 'application/pdf')
+        self.assertNotIn('X-Frame-Options', headers)
+
+    def test_fake_pdf_is_rejected(self):
+        status, _, _ = self.upload('Fake.pdf', 'application/pdf', b'das ist kein PDF' * 10)
+        self.assertEqual(status, 415)
+
     def test_wrong_signature_is_rejected(self):
         status, _, body = self.upload('Fake.mp4', 'video/mp4', b'das ist kein Video' * 10)
         self.assertEqual(status, 415)
@@ -98,6 +115,23 @@ class MediaUploadTest(unittest.TestCase):
         self.assertEqual(status, 201)
         status, _, _ = self.upload('Bild.png', 'image/png', b'GIF89a' + b'\x00' * 40)
         self.assertEqual(status, 415)
+
+    def test_images_list_the_archives_that_use_them(self):
+        folder = s.safe_user_dir('ed1') / '.images'
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / 'archiv-test.wav').write_bytes(WAV)
+        status, _, data = self.request('GET', '/api/images')
+        self.assertEqual(status, 200)
+        image = next(item for item in json.loads(data)['images'] if item['path'] == '.images/archiv-test.wav')
+        self.assertEqual(image['archives'], [])
+        conn = s.db()
+        conn.execute('INSERT INTO image_uses(username,note_path,image_path,occurrences) VALUES(?,?,?,?)', ('ed1', 'Reisen/Notiz.md', '.images/archiv-test.wav', 1))
+        conn.execute('INSERT INTO image_uses(username,note_path,image_path,occurrences) VALUES(?,?,?,?)', ('ed1', 'Alben/Seite.md', '.images/archiv-test.wav', 2))
+        conn.commit()
+        conn.close()
+        status, _, data = self.request('GET', '/api/images')
+        image = next(item for item in json.loads(data)['images'] if item['path'] == '.images/archiv-test.wav')
+        self.assertEqual(image['archives'], ['Alben', 'Reisen'])
 
 
 class RangeTest(unittest.TestCase):

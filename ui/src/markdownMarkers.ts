@@ -171,6 +171,13 @@ export function columnEndAtLineTail(line:string,enabled=true):number{
   if(!match||body.slice(0,match.index).trim()==='')return -1
   return lead.length+match.index
 }
+// "[!colend]" allein hinter einem Zitat-">" ("> >[!colend]"): liefert die Position der Markierung, -1 sonst. Das ">" davor ist eine leere Zitatzeile und bleibt sichtbar; ohne ">" ist die Zeile eine Markierungszeile (siehe isMarkerOnlyLine).
+const COLUMN_END_AFTER_QUOTE=/^\[!colend\][ \t]*$/i
+export function columnEndAfterQuoteAt(line:string,enabled=true):number{
+  if(!enabled)return -1
+  const lead=QUOTE_LEAD.exec(line)![0]
+  return lead!==''&&COLUMN_END_AFTER_QUOTE.test(line.slice(lead.length))?lead.length:-1
+}
 
 // Aufgabenkästchen am Anfang eines Listenpunkts. "[ ]" offen und "[x]" erledigt sind in HTML anklickbar.
 // "[-]" (offen) und "[+]" (erledigt) sind fest: der Zustand steht im Text, in HTML lässt er sich nicht anklicken. Geändert wird er im Text bzw. im Editor per Klick.
