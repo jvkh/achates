@@ -103,3 +103,13 @@ describe('"> >[!colend]" in einer Spalte eines Callouts',()=>{
     expect(nested.columnRegions.find(Boolean)!.segments).toEqual(single.columnRegions.find(Boolean)!.segments)
   })
 })
+
+describe('Listeneintrag direkt hinter einer Spaltenmarkierung',()=>{
+  it('"[!colbreak] - Text" in einer Callout-Spalte ist ein Listenpunkt wie die Folgezeilen',()=>{
+    const m=model('> [!info]+ Firma\n> [!col:!200] ![g](a.png)\n>[!colbreak] - Python\n>- Web\n>[!colend]\n\nDanach')
+    const first=m.listLines[2],second=m.listLines[3]
+    expect(first).toMatchObject({marker:'•',indent:0,markerIndentLength:1})
+    expect(second).toMatchObject({marker:'•'})
+    expect(m.listSpanLines[2]).toBe(true)
+  })
+})

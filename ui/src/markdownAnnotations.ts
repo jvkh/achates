@@ -238,14 +238,19 @@ function annotateSourceUncached(source:string,opt:{extended:import('./MarkdownCa
     if(quoteLinesSet.has(l)&&quote)quoteLines.push({prefixLength:alignment.length+quote[0].length,indent:keepsIndentAt(l)?quote[1].length:0,depth:Math.max(0,(quote[2].match(/>/g)||[]).length-calloutsByLine[l].length)})
     else if(calloutLinesSet.has(l)&&quote)quoteLines.push({prefixLength:alignment.length+quote[0].length,indent:keepsIndentAt(l)?quote[1].length:0,depth:0})
     else quoteLines.push(undefined)
-    const quotePrefixLength=alignment.length+(quote?.[0].length||0),listBase=quotePrefixLength,listSource=raw.slice(listBase)
+    const quotePrefixLength=alignment.length+(quote?.[0].length||0)
+    // Steht nach einer Spaltenmarkierung auf derselben Zeile ein Listeneintrag ("[!colbreak] - Text"), beginnt die Liste erst hinter der Markierung.
+    const columnText=opt.extended.columns?columnMarkInLine(raw):null
+    const afterColumnMark=columnText&&columnText.rest!==''?columnText.restStart:null
+    const listBase=afterColumnMark??quotePrefixLength,listSource=raw.slice(listBase)
     const match=listSource.match(/^([ \t]{0,3})([-+*]|\d+[.)])([ \t]+|$)(.*)$/)
     const item=listItemLines.get(l)
     if(!match||!item){listLines.push(undefined);continue}
-    const markerIndentLength=listBase+match[1].length,indent=indentationColumns(raw.slice(quotePrefixLength,markerIndentLength)),prefixLength=markerIndentLength+match[2].length+match[3].length,ordered=/^\d/.test(match[2])
+    // Die Einrückung wird aus dem Text zwischen Zitatpräfix und markerIndentLength gemessen. Nach einer Spaltenmarkierung steht dort nur die Markierung, die nicht eingerückt ist; daher endet der Bereich am Zitatpräfix.
+    const markerIndentLength=listBase+match[1].length,indent=afterColumnMark!==null?0:indentationColumns(raw.slice(quotePrefixLength,markerIndentLength)),indentEnd=afterColumnMark!==null?quotePrefixLength:markerIndentLength,prefixLength=markerIndentLength+match[2].length+match[3].length,ordered=/^\d/.test(match[2])
     const taskMatch=!ordered?match[4].match(new RegExp(String.raw`^${TASK_BOX_SOURCE}(?=[ \t]|$)`)):null
     const task=taskMatch?{offset:offsets[l]+prefixLength,checked:taskIsChecked(taskMatch[1]),syntaxLength:taskMatch[0].length}:undefined
-    listLines.push({prefixLength,indent,markerIndentLength,marker:ordered?`${item.number}${item.delimiter}`:task?'':'•',task})
+    listLines.push({prefixLength,indent,markerIndentLength:indentEnd,marker:ordered?`${item.number}${item.delimiter}`:task?'':'•',task})
   }
 
   // Ausblendung: die Zeile mit der Endmarkierung beginnt den Absatz.
