@@ -11,9 +11,9 @@
 // erzeugt ein neues Objekt. Jede Zeichenoperation hält deshalb nur eine Referenz darauf und
 // bleibt beim Abspielen exakt so, wie sie aufgezeichnet wurde.
 
-export const DISPLAY_LAYERS=4 as const
-/** Reihenfolge beim Abspielen: 0 Flächen der Blöcke, 1 Zeilenbänder, 2 Inhalt, 3 Überlagerungen. */
-export type DisplayLayer=0|1|2|3
+export const DISPLAY_LAYERS=5 as const
+/** Reihenfolge beim Abspielen: 0 Callout-Flächen (samt Seitenfläche), 1 Flächen der Blöcke, 2 Zeilenbänder, 3 Inhalt, 4 Überlagerungen. */
+export type DisplayLayer=0|1|2|3|4
 
 type Matrix=[number,number,number,number,number,number]
 type DrawState={
@@ -52,7 +52,7 @@ function multiply(a:Readonly<Matrix>,b:Matrix):Matrix{
 export class CanvasDisplayList{
   readonly layers:DisplayOp[][]=Array.from({length:DISPLAY_LAYERS},()=>[])
   /** Ebene, in die der nächste Zeichenaufruf geschrieben wird. */
-  layer:DisplayLayer=2
+  layer:DisplayLayer=3
   /** Ist gesetzt, werden Zeichenaufrufe nur gemessen (außerhalb des Sichtbereichs). Zustand und Stapel laufen weiter. */
   muted=false
   private state:DrawState
@@ -194,7 +194,9 @@ export class CanvasDisplayList{
 }
 
 // Ebenen-Konstanten, damit Aufrufer nicht mit Zahlen hantieren.
-export const LAYER_BLOCKS:DisplayLayer=0
-export const LAYER_BANDS:DisplayLayer=1
-export const LAYER_CONTENT:DisplayLayer=2
-export const LAYER_OVERLAY:DisplayLayer=3
+// Callout-Flächen liegen unter allen Blöcken: innere Callouts werden nach den äußeren gemalt und dürfen deren Flächen nicht übermalen, Codeblöcke und Tabellen darin bleiben darüber.
+export const LAYER_CALLOUTS:DisplayLayer=0
+export const LAYER_BLOCKS:DisplayLayer=1
+export const LAYER_BANDS:DisplayLayer=2
+export const LAYER_CONTENT:DisplayLayer=3
+export const LAYER_OVERLAY:DisplayLayer=4

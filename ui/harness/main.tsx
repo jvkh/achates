@@ -4,7 +4,7 @@ import {createRoot} from 'react-dom/client'
 import {MarkdownCanvasViewer} from '../src/MarkdownCanvasEditor'
 import '../src/styles.css'
 
-const EXTENDED={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:true,alignment:true,superSub:true,ownLineReturn:false,textColors:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true}
+const EXTENDED={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:true,alignment:true,superSub:true,ownLineReturn:false,textColors:true}
 
 function Page(){
   const file=new URLSearchParams(location.search).get('file')||'nested'

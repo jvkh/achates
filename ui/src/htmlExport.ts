@@ -107,7 +107,7 @@ const hexRgb=(hex:string)=>[1,3,5].map(index=>parseInt(hex.slice(index,index+2),
 const darkerInk=(accent:string)=>`rgb(${hexRgb(accent).map(channel=>Math.min(255,Math.round(channel*.76))).join(',')})`
 
 // frameInk: Schriftfarbe, aus der der Rahmen einer Kachel abgetönt wird ("" = Schrift des Themas, --ink).
-function calloutLook(type:string,color:ColorSpec|null,frameInk=''){
+function calloutLook(type:string,color:ColorSpec|null,frameInk='',solidNote=false){
   if(type==='tile'){
     // Kachel: keine Farbe, keine Fläche; Rahmen und Schrift in der Textfarbe, Hintergrund transparent (außer eigener Hintergrundfarbe).
     const ink=frameInk||'var(--ink)',background=color&&validColor(color.background)?color.background:''
@@ -125,6 +125,8 @@ function calloutLook(type:string,color:ColorSpec|null,frameInk=''){
       accent=hexOf(rgb.map(channel=>brightness>145?channel*factor:channel+(255-channel)*factor))
     }
   }
+  // [!note] ohne eigene Farbe: Körper und Titel in der Standardfarbe voll, Schrift weiß (wie im Editor).
+  if(solidNote&&type==='note'&&!background)return {accent,fill:accent,title:accent,ink:foreground||'#ffffff',icon:foreground||'#ffffff'}
   return {
     accent,
     // Ohne eigene Farbe deckend über Weiß gemischt, wie der Editor über der Fläche malt; sonst scheint eine Zeilenfarbe durch.
@@ -282,7 +284,7 @@ function footnoteHtml(block:Extract<Block,{kind:'footnote'}>,ctx:Ctx):string{
 function calloutHtml(block:Extract<Block,{kind:'callout'}>,ctx:Ctx):string{
   const meta=CALLOUT_STYLES[block.type]
   const collapsed=block.marker==='-'
-  const look=calloutLook(block.type,block.titleColor,tileInkOf(block))
+  const look=calloutLook(block.type,block.titleColor,tileInkOf(block),true)
   // Einrückung wie bei Absätzen: immer ab der Textkante der Umgebung (--text-x, etwa im Listeneintrag) plus der eigenen Einrückung.
   // In einem Callout rückt die innere Box zusätzlich 22px ein, damit ihr Klapppfeil im Rahmen der äußeren Box bleibt (wie .callout-content .code-block/.footnote in der Vorlage).
   const nestedInset=ctx.inCallout?' + 22px':''

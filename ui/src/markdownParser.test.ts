@@ -4,7 +4,7 @@ import type {ExtendedMarkdownOptions} from './MarkdownCanvasEditor'
 import {tileInkOf} from './markdownAnnotations'
 
 // Alle Erweiterungen an, damit jede Syntax-Regel geprüft wird.
-const extended:ExtendedMarkdownOptions={indentation:true,headingTabs:true,callouts:true,columns:true,imageExtras:true,alignment:true,superSub:true,ownLineReturn:false,textColors:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true}
+const extended:ExtendedMarkdownOptions={indentation:true,headingTabs:true,callouts:true,columns:true,imageExtras:true,alignment:true,superSub:true,ownLineReturn:false,textColors:true}
 const opt={extended,ruleStyles:{equals:'double' as const,hyphens:'single' as const,asterisks:'dotted' as const},isCssColor:(v:string)=>/^(#[0-9a-f]{3,6}|[a-z]+|rgb\([\d, ]+\))$/i.test(v)}
 
 const parse=(md:string)=>parseNote(md,opt)

@@ -12,9 +12,9 @@ beforeAll(async()=>{
 
 const options={extended:{} as never,ruleStyles:{equals:'line',hyphens:'line',asterisks:'line'} as never,view:{ligatures:false,italicMuted:false,codeHighlighting:false,codeFolding:false}}
 // Wie in der App: Spalten und Callouts sind eingeschaltet. Mit leeren Optionen wird Text hinter einer Markierung verschluckt.
-const columnOptions={...options,extended:{indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never}
+const columnOptions={...options,extended:{indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false} as never}
 
-const tileOptions={...columnOptions,extended:{indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never}
+const tileOptions={...columnOptions,extended:{indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:true} as never}
 
 describe('notePreviewHtml', () => {
   it('Kachel: ohne Symbol und ohne Fläche', () => {
@@ -53,7 +53,7 @@ describe('notePreviewHtml', () => {
   })
 
   it('Text direkt hinter "[!col]" bleibt in der Kopfzeile, ohne Leerzeile davor', () => {
-    const extended={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never
+    const extended={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false} as never
     const html=notePreviewHtml({notePath:'c.md',markdown:'[!col] links\n[!colbreak] rechts [!colend]',...options,extended})
     expect(html).toMatch(/<div class="md-column"><p>links<\/p><\/div><div class="md-column"><p>rechts<\/p><\/div>/)
   })

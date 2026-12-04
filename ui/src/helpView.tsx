@@ -21,7 +21,7 @@ const RULE_STYLES: { equals: RuleStyle; hyphens: RuleStyle; asterisks: RuleStyle
 // In der Hilfe sind alle Erweiterungen eingeschaltet, damit jede Beschreibung im Beispiel zu sehen ist.
 const EXTENDED: ExtendedMarkdownOptions = {
   indentation: true, headingTabs: true, callouts: true, columns: true, imageExtras: true, alignment: true,
-  superSub: true, ownLineReturn: false, textColors: true, calloutOpenFromTitle: true, calloutOpenFromBelow: true,
+  superSub: true, ownLineReturn: false, textColors: true,
 }
 
 const slugOf = (file: string) => file.replace(/\.md$/i, '')

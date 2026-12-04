@@ -62,7 +62,14 @@ Strg+Ziffer setzt den Fokus in einen Bereich. Nach einer kurzen Verzögerung ble
 
 ## Hinweisboxen und Einklappen
 
-Mit den Einstellungen unter **Hinweisboxen** in den **Editor-Einstellungen** öffnen sich zugeklappte Codeblöcke und Hinweisboxen per Pfeiltaste, sobald der Cursor an der Titelzeile steht oder darunter. Die Einstellungen heißen dort „Callout und Codeblock per Abwärts-Taste aus der Titelzeile öffnen“ und „Callout und Codeblock per Aufwärts-Taste von unten öffnen“. Mehr dazu auf der Seite [Erweitertes Markdown](erweitertes-markdown.md).
+Zugeklappte Codeblöcke und Hinweisboxen öffnen sich beim Bewegen mit den Pfeiltasten nicht. Der Cursor springt über den eingeklappten Inhalt hinweg und bleibt auf der Titelzeile. Mehr dazu auf der Seite [Erweitertes Markdown](erweitertes-markdown.md).
+
+| Tastenkürzel | Wirkung |
+| --- | --- |
+| **Strg+Pfeil runter** | Hinweisbox am Cursor öffnen. Der Cursor muss in der Box oder auf ihrer Titelzeile stehen. |
+| **Strg+Pfeil hoch** | Hinweisbox am Cursor zuklappen. Der Cursor springt danach hinter die Box. |
+
+Ist die Box verschachtelt, gilt die innerste Box am Cursor. Im geteilten Modus (Rohtext und Vorschau) wirken die Tasten nicht. Auf dem Mac belegt Strg+Pfeil oft die Systemsteuerung; dort greift die Tastenkombination möglicherweise nicht.
 
 ## Dateiverzeichnis
 

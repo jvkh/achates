@@ -145,7 +145,7 @@ describe('Text direkt hinter [!colbreak]',()=>{
 
 // Callout direkt nach einer Spaltenmarkierung im Zitat: ">>" ist die zweite Ebene, Steuercodes dürfen davor stehen.
 describe('Callout nach Spaltenmarkierung im Zitat',()=>{
-  const o={...options,extended:{columns:true,callouts:true,textColors:true,alignment:true,indentation:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never}
+  const o={...options,extended:{columns:true,callouts:true,textColors:true,alignment:true,indentation:true} as never}
   it('[!colbreak] >>[!note] beginnt ein Callout in der neuen Spalte, der Text bleibt darin',()=>{
     const html=notePreviewHtml({notePath:'c.md',markdown:'> [!col]\n> Links\n> [!colbreak] >>[!note:handshake] Titel\n>> Text\n> [!colend]',...o})
     expect(html).toMatch(/<div class="md-column"><div class="callout"[^]*Titel[^]*<p>Text<\/p>/)
@@ -162,7 +162,7 @@ describe('Callout nach Spaltenmarkierung im Zitat',()=>{
 
 // Regeln: "[!col]" gehört schon zur ersten Spalte; "[!colend]" gehört zur letzten Spalte samt Text davor, alles danach liegt außerhalb.
 describe('Spaltenregeln für Callout-Beginn und [!colend]',()=>{
-  const o={...options,extended:{columns:true,callouts:true,textColors:true,alignment:true,indentation:true,calloutOpenFromTitle:true,calloutOpenFromBelow:true} as never}
+  const o={...options,extended:{columns:true,callouts:true,textColors:true,alignment:true,indentation:true} as never}
   it('Callout hinter [!col] mit Body aus Zitatzeilen in der ersten Spalte',()=>{
     const html=notePreviewHtml({notePath:'c.md',markdown:'[!col] >[!example]+ Example\n> sdfg\n> dsfgg\n> \n[!colbreak]\n\nsdfg [!colend]',...o})
     expect(html).toMatch(/<div class="md-column"><div class="callout"[^]*Example[^]*<p>sdfg<br>dsfgg<\/p>/)

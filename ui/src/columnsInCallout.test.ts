@@ -5,7 +5,7 @@ import {calloutHeaderAtLine} from './markdownAnnotations'
 import type {ExtendedMarkdownOptions} from './MarkdownCanvasEditor'
 
 // Spalten innerhalb von Callouts, Zitaten, Fußnoten und Listen brauchen eine Spaltenregion im Zeilenmodell, sonst werden sie nicht als Spalten gezeichnet.
-const extended:ExtendedMarkdownOptions={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false,calloutOpenFromTitle:true,calloutOpenFromBelow:true}
+const extended:ExtendedMarkdownOptions={indentation:true,headingTabs:false,callouts:true,columns:true,imageExtras:false,alignment:false,superSub:false,ownLineReturn:false,textColors:false}
 const model=(md:string)=>annotateSource(md,{extended,ruleStyles:{equals:'single',hyphens:'single',asterisks:'single'}})
 
 describe('Spalten in Containern',()=>{

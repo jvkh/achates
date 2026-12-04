@@ -188,7 +188,7 @@ print("Zugeklappt")
 
 Ein „-“ hinter der Sprache (bzw. hinter dem Typ einer Hinweisbox) klappt den Block zu.
 
-Die Pfeiltasten öffnen zugeklappte Blöcke auf zwei Wegen: die Abwärts-Taste in der Titelzeile und die Aufwärts-Taste aus der Zeile darunter. Mit dem zweiten Weg klappt der Block beim Verlassen wieder zu, wenn man nichts geändert hat. Beide Wege haben in den Editor-Einstellungen unter **Hinweisboxen** je eine eigene Einstellung: **Callout und Codeblock per Abwärts-Taste aus der Titelzeile öffnen** und **Callout und Codeblock per Aufwärts-Taste von unten öffnen**. Das Einklappen von Codeblöcken selbst steuert die Einstellung **Codeblöcke einklappen** unter **Code**.
+Beim Bewegen mit den Pfeiltasten werden zugeklappte Callouts und Codeblöcke nicht geöffnet. Der Cursor landet auf der Titelzeile und überspringt den eingeklappten Inhalt. Das Einklappen von Codeblöcken selbst steuert die Einstellung **Codeblöcke einklappen** unter **Code**.
 
 ## Zeilenumbruch in Listen
 
